@@ -1,0 +1,70 @@
+/* 闭馆换灯·离线机场次簿与留存决定 */
+.machine-board { margin-bottom: 20px; }
+.capacity-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+.capacity-head h2 { margin-bottom: 6px; }
+.capacity-sub { margin: 0; max-width: 72ch; font-size: 14px; }
+.capacity-head .pill { font-size: 13px; padding: 6px 12px; }
+.capacity-meter { height: 10px; background: var(--panel-strong); border: 1px solid var(--line); margin: 16px 0 14px; overflow: hidden; }
+.capacity-meter > span { display: block; height: 100%; background: var(--good); transition: width .2s ease; }
+.capacity-meter > span.full { background: var(--warn); }
+.capacity-meter > span.over { background: #b3402f; background: color-mix(in oklch, var(--warn) 70%, #7a1f14); }
+.capacity-stats { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.capacity-stats li { background: var(--bg); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 2px; }
+.capacity-stats strong { font: 600 clamp(22px, 2.4vw, 30px) var(--code); color: var(--fg); }
+.capacity-stats span { font-size: 13px; color: var(--muted); }
+.last-slot { border-top: 1px solid var(--line); padding-top: 16px; }
+.last-slot h3 { font-size: 17px; margin-bottom: 4px; }
+.last-slot-hint { font-size: 13px; margin-bottom: 12px; }
+.slot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.slot-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid var(--line); background: var(--bg); padding: 14px 16px; }
+.slot-card.slot-original { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.slot-card-body { display: grid; gap: 5px; min-width: 0; }
+.slot-badge { justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 2px; }
+.slot-badge.badge-key { color: var(--inverse); background: var(--accent); }
+.slot-badge.badge-contest { color: var(--warn); background: color-mix(in oklch, var(--warn) 14%, var(--panel)); }
+.slot-scene { font-size: 17px; }
+.slot-card-body small { color: var(--muted); }
+.last-slot-done { margin: 0; color: var(--good); font-weight: 600; }
+
+.handoff-grid { align-items: start; }
+.ledger-head { justify-content: space-between; }
+.ledger-head h2 { margin: 0; }
+.ledger { display: grid; gap: 8px; max-height: 620px; overflow: auto; padding-right: 4px; }
+.ledger-row { border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; display: grid; gap: 6px; }
+.ledger-row.active { border-color: var(--accent); background: var(--panel-strong); box-shadow: inset 3px 0 0 var(--accent); }
+.ledger-row.key { border-left-width: 4px; }
+.ledger-main { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; color: var(--fg); }
+.ledger-no { font: 600 13px var(--code); color: var(--muted); }
+.ledger-title { display: grid; gap: 2px; min-width: 0; }
+.ledger-title strong { font-size: 15px; overflow-wrap: anywhere; }
+.ledger-title small { color: var(--muted); font-size: 12px; }
+.ledger-sign { border-top: 1px dashed var(--line); padding-top: 7px; display: grid; gap: 2px; }
+.ledger-signer { margin: 0; font-size: 12px; color: var(--fg); font-weight: 600; }
+.ledger-signer small { margin-left: 8px; font-weight: 400; }
+.ledger-note { margin: 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ledger-pending { margin: 0; font-size: 12px; color: var(--warn); }
+
+.sign-panel { scroll-margin-top: 20px; }
+.sign-target { margin: 10px 0 0; font-size: 14px; }
+.sign-target strong { font-size: 16px; }
+.signed-card { margin: 12px 0; border: 1px solid color-mix(in oklch, var(--good) 40%, var(--line)); background: color-mix(in oklch, var(--good) 8%, var(--panel)); padding: 14px 16px; }
+.signed-signature-line { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.signed-card .signed-note { margin: 0; }
+.notice { margin: 12px 0 0; font-size: 14px; color: var(--good); background: color-mix(in oklch, var(--good) 10%, var(--panel)); border: 1px solid color-mix(in oklch, var(--good) 35%, var(--line)); padding: 10px 13px; }
+
+.decision-banner { display: grid; gap: 3px; margin: 14px 0 0; padding: 12px 15px; border: 1px solid var(--line); border-left-width: 4px; background: var(--panel-strong); font-size: 14px; }
+.decision-kicker { font: 600 12px var(--code); letter-spacing: .08em; color: var(--muted); }
+.decision-banner strong { font-size: 15px; }
+.decision-banner span { color: var(--fg); line-height: 1.55; }
+.decision-banner small { color: var(--muted); font-family: var(--code); font-size: 12px; }
+.decision-retained { border-left-color: var(--good); }
+.decision-full, .decision-blocked, .decision-invalid { border-left-color: var(--warn); background: color-mix(in oklch, var(--warn) 9%, var(--panel)); }
+.closure-empty { display: grid; gap: 14px; justify-items: start; }
+.closure-empty p { max-width: 64ch; margin: 0; }
+
+@media (max-width: 720px) {
+  .capacity-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger-main { grid-template-columns: 26px minmax(0, 1fr); }
+  .ledger-main .pill { grid-column: 2; justify-self: start; }
+  .slot-card { flex-direction: column; align-items: stretch; }
+}
